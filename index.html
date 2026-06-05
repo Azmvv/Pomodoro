@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fokus Taymeri · Pomodoro</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="app__header">
+      <h1 class="app__title">Fokus Taymeri</h1>
+      <p class="app__subtitle">Dərslərinə fokuslan, bir Pomodoro vaxtı tamamla</p>
+    </header>
+
+    <div class="modes" role="tablist" aria-label="Taymer rejimləri">
+      <button class="mode mode--active" data-minutes="25" role="tab" aria-selected="true">
+        Fokus · 25 dəq
+      </button>
+      <button class="mode" data-minutes="5" role="tab" aria-selected="false">
+        Qısa fasilə · 5 dəq
+      </button>
+      <button class="mode" data-minutes="15" role="tab" aria-selected="false">
+        Uzun fasilə · 15 dəq
+      </button>
+    </div>
+
+    <div class="timer">
+      <svg class="timer__ring" viewBox="0 0 220 220" aria-hidden="true">
+        <circle class="timer__track" cx="110" cy="110" r="100" />
+        <circle class="timer__progress" cx="110" cy="110" r="100" />
+      </svg>
+      <div class="timer__display" role="timer" aria-live="polite">
+        <span id="time">25:00</span>
+        <small id="status" class="timer__status">Hazırdır</small>
+      </div>
+    </div>
+
+    <div class="controls">
+      <button id="start" class="btn btn--start">Start</button>
+      <button id="stop" class="btn btn--stop" disabled>Stop</button>
+      <button id="reset" class="btn btn--reset">Reset</button>
+    </div>
+
+    <p class="sessions">Tamamlanmış fokus seansları: <span id="count">0</span></p>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
